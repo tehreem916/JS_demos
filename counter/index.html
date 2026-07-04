@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Counter</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app">
+    <section class="panel">
+      <h1>Counter</h1>
+      <div class="counter-card" aria-live="polite">
+        <span class="label">Current count</span>
+        <strong id="countValue">0</strong>
+      </div>
+
+      <div class="controls">
+        <label>
+          Step size
+          <input id="stepInput" type="number" min="1" max="20" value="1" />
+        </label>
+
+        <div class="button-row">
+          <button id="decreaseBtn" type="button">Decrease</button>
+          <button id="resetBtn" type="button">Reset</button>
+          <button id="increaseBtn" type="button" class="primary">Increase</button>
+        </div>
+      </div>
+
+      <section class="goal-panel" aria-label="Counter goal">
+        <h2>Goal</h2>
+        <div class="goal-form">
+          <label>
+            Set goal
+            <input id="goalInput" type="number" min="1" max="9999" value="5" />
+          </label>
+          <button id="setGoalBtn" type="button">Set goal</button>
+        </div>
+        <p id="goalStatus" class="goal-status">Goal set to 5.</p>
+        <p id="achievementStatus" class="achievement-status" aria-live="polite"></p>
+      </section>
+
+      <section>
+        <h2>Action history</h2>
+        <ul id="historyList" class="history"></ul>
+      </section>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Quiz</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="app-shell">
+    <section class="quiz-card">
+      <header class="quiz-header">
+        <div>
+          <h1>Quiz</h1>
+          <p class="subtitle">Answer the questions, see your score, and finish with a result screen.</p>
+        </div>
+
+        <div class="scoreboard">
+          <div>
+            <span id="currentStep">1</span>
+            <small>Question</small>
+          </div>
+          <div>
+            <span id="scoreValue">0</span>
+            <small>Score</small>
+          </div>
+          <div>
+            <span id="questionCount">0</span>
+            <small>Total</small>
+          </div>
+        </div>
+      </header>
+    </section>
+
+    <section class="questions-card">
+      <div id="loadingState" class="loading-state">Loading questions...</div>
+
+      <div id="quizStage" class="quiz-stage hidden">
+        <div class="stage-head">
+          <span id="progressLabel" class="progress-label"></span>
+        </div>
+
+        <h2 id="questionText" class="question-text"></h2>
+
+        <form id="optionsForm" class="options-form"></form>
+
+        <div class="feedback-row">
+          <p id="feedbackText" class="feedback-text" aria-live="polite"></p>
+          <div class="actions">
+            <button type="button" id="nextBtn" class="primary">Next</button>
+          </div>
+        </div>
+      </div>
+
+      <div id="resultState" class="result-state hidden" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <template id="optionTemplate">
+    <label class="option">
+      <input type="radio" name="answer" value="" />
+      <span></span>
+    </label>
+  </template>
+
+  <script src="script.js"></script>
+</body>
+</html>
